@@ -7,13 +7,16 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import DataError
 from sqlalchemy.orm import Session
 
-from app import seed
+from app import bootstrap, seed
 from app.booking import SeatsTaken
 from app.config import get_settings
 from app.db import get_db
 from app.demo import reset
 from app.headers import CSP, SECURITY_HEADERS
 from app.routers import admin, auth, bookings, catalog, gate, lab
+
+if get_settings().auto_setup:
+    bootstrap.run()
 
 app = FastAPI(title="Pardaa", docs_url="/api/docs", openapi_url="/api/openapi.json")
 

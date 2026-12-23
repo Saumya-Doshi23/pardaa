@@ -134,6 +134,13 @@ def reset(db: Session) -> bool:
     return True
 
 
+def reset_if_empty(db: Session) -> bool:
+    """Load the demo once, on a brand new database. Never wipes anything that has data."""
+    if not get_settings().demo_mode or db.scalar(select(exists().where(User.id.is_not(None)))):
+        return False
+    return reset(db)
+
+
 def next_to_each_other(db: Session, show: Show, taken: set[str]) -> list[str] | None:
     """Two free seats side by side, from the back of the hall forward."""
     seats = halls.layout(db.get(Screen, show.screen_id))["seats"]

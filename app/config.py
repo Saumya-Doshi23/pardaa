@@ -21,6 +21,8 @@ class Settings(BaseSettings):
     cron_secret: str = ""
     # Public showcase: one-click logins, made-up data, wiped every night.
     demo_mode: bool = False
+    # Create the tables and starting data when the app starts (for hosts with no shell).
+    auto_setup: bool = False
 
     @property
     def gate_window(self) -> int:
