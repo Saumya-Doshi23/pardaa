@@ -136,7 +136,7 @@ def reset(db: Session) -> bool:
 
 def reset_if_empty(db: Session) -> bool:
     """Load the demo once, on a brand new database. Never wipes anything that has data."""
-    if not get_settings().demo_mode or db.scalar(select(exists().where(User.id.is_not(None)))):
+    if not get_settings().demo_mode or db.scalar(select(exists().where(User.role != "lab"))):
         return False
     return reset(db)
 
